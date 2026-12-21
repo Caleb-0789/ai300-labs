@@ -1,0 +1,7 @@
+$schema: https://azuremlschemas.azureedge.net/latest/amlCompute.schema.json
+name: cpu-cluster                 # Name you'll reference in jobs
+type: amlcompute                  # A compute cluster (vs. a compute instance)
+size: Standard_DS2_v2             # Small VM: 2 cores, cheap
+min_instances: 0                  # Scale to ZERO when idle = no cost when unused
+max_instances: 2                  # At most 2 machines at once (fits student quota)
+idle_time_before_scale_down: 120  # Shut machines down after 2 idle minutes
