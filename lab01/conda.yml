@@ -7,5 +7,5 @@ dependencies:
  - pip:
     - scikit-learn
     - pandas
-    - mlflow
+    - mlflow<3                 # az ml does not support v3 as of 20 Dec 26
     - azureml-mlflow

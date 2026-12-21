@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+code: src
+command: >-
+  python train.py --data ${{inputs.diabetes}} --alpha ${{inputs.alpha}}
+inputs:
+  diabetes:
+    type: uri_file
+    path: azureml:diabetes-data:1
+  alpha: 1.0
+environment: azureml:ai300-sklearn-env:2
+resources:
+  instance_type: Standard_DS3_v2
+  instance_count: 1
+experiment_name: diabetes-ridge
+display_name: ridge_alpha-1
