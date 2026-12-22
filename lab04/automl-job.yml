@@ -1,0 +1,27 @@
+$schema: https://asuremlsdk2.blob.core.windows.net/preview/0.0.1/auroMLJob.schema.json 
+type: automl 
+experiment_name: diabetes-automl 
+display_name: automl-regression
+
+compute: azureml:cpu-cluster
+task: regression
+primary_metric: normalized_root_mean_squared_error
+target_column_name: target 
+
+training_data:
+  path: azureml:diabetes-mltable:1
+  type: mltable
+
+limits: 
+  timeout_minutes: 30
+  trial_timeout_minutes: 5
+  max_trials: 10
+  max_concurrent_trials: 2
+  enable_early_termination: true 
+
+training:
+  enable_stack_ensemble: false
+  enable_vote_ensemble: false
+
+featurization:
+  mode: auto 

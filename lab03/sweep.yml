@@ -1,0 +1,40 @@
+$schema: https://azuremlschemas.azureedge.net/latest/sweepJob.schema.json
+type: sweep
+experiment_name: diabetes-ridge-sweep
+display_name: ridge-alpha-sweep
+
+# --- What each trial runs: the SAME train.py from Lab 2, unchanged ---
+trial:
+  code: ../lab02/src                         # Reuse Lab 2's script folder
+  command: >-
+    python train.py
+    --data ${{inputs.diabetes}}
+    --alpha ${{search_space.alpha}}
+  environment: azureml:ai300-sklearn-env:2   # The fixed environment (MLflow < 3)
+
+# --- Inputs shared by every trial ---
+inputs:
+  diabetes:
+    type: uri_file
+    path: azureml:diabetes-data:1
+
+compute: azureml:cpu-cluster                 # Run trials on the cluster from Step 1
+
+# --- The values to try ---
+search_space:
+  alpha:
+    type: choice                             # Try each of these exact values
+    values: [0.001, 0.01, 0.1, 1, 10, 100]
+
+sampling_algorithm: grid                     # Grid = try every value in the list
+
+# --- How to judge the winner ---
+objective:
+  primary_metric: test_rmse                  # MUST match a name logged with mlflow.log_metric
+  goal: minimize                             # Lower RMSE is better
+
+# --- Safety limits ---
+limits:
+  max_total_trials: 6                        # One trial per alpha value
+  max_concurrent_trials: 2                   # 2 at a time (matches max_instances)
+  timeout: 3600                              # Stop everything after 1 hour no matter what

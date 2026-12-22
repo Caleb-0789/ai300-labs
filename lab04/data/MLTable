@@ -1,0 +1,10 @@
+# MLTable = the "reading instructions" for this folder's data
+$schema: https://azuremlschemas.azureedge.net/latest/MLTable.schema.json
+type: mltable 
+paths:
+  - file: ./diabetes.csv                 # Which file holds the data
+transformations:
+  - read_delimited:                      # Read it a delimited text (CSV)
+      delimiter: ","                     # Comma separated
+      encoding: 'utf8'                    
+      header: all_files_same_headers     # First row is column names
