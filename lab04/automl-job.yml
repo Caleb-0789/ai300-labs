@@ -9,7 +9,7 @@ primary_metric: normalized_root_mean_squared_error
 target_column_name: target 
 
 training_data:
-  path: azureml:diabetes-mltable:1
+  path: azureml:diabetes-mltable:2
   type: mltable
 
 limits: 

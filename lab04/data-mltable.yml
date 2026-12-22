@@ -1,6 +1,6 @@
 $schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
 name: diabetes-mltable        # New asset name (diabetes-data stast as the uri_file)
-version: 1
+version: 2
 type: mltable                 # Table + reading instructions
 path: data                    # The folder holding MLTable + the CSV
 description: Diabetes data as MLTable for AutoML
