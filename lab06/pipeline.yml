@@ -1,0 +1,31 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+experiment_name: diabetes-pipeline
+display_name: prep-train-pipeline
+
+# --- Defaults for every step ---
+settings:
+  default_compute: azureml:cpu-cluster      # All steps run on your cluster
+
+# --- The pipeline's own inputs: the REAL data goes in here ---
+inputs:
+  raw_data:
+    type: uri_file
+    path: azureml:diabetes-data:1
+
+# --- The steps and how they connect ---
+jobs:
+  prep_step:
+    type: command
+    component: ./prep/prep.yml              # Use the prep component
+    inputs:
+      data: ${{parent.inputs.raw_data}}     # Feed it the pipeline's raw data
+      test_size: 0.2
+
+  train_step:
+    type: command
+    component: ./train/train.yml            # Use the train component
+    inputs:
+      train_data: ${{parent.jobs.prep_step.outputs.train_data}}   # prep's output -> train's input
+      test_data: ${{parent.jobs.prep_step.outputs.test_data}}
+      alpha: 0.1                            # The winner from your sweep

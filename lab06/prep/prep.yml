@@ -1,0 +1,28 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+type: command
+name: diabetes_prep                 # Component name (underscores, no dashes)
+display_name: Prep - split data
+version: 1
+
+# --- The component's "plugs": what goes in and what comes out ---
+inputs:
+  data:
+    type: uri_file                  # One CSV file
+  test_size:
+    type: number
+    default: 0.2                    # Used if the pipeline doesn't set it
+outputs:
+  train_data:
+    type: uri_folder                # Azure creates a folder for this output
+  test_data:
+    type: uri_folder
+
+# --- How to run it ---
+code: .                             # Upload this folder (prep/)
+environment: azureml:ai300-sklearn-env:2
+command: >-
+  python prep.py
+  --data ${{inputs.data}}
+  --test_size ${{inputs.test_size}}
+  --train_out ${{outputs.train_data}}
+  --test_out ${{outputs.test_data}}
