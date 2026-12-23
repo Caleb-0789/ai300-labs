@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: diabetes-ridge                  # SAME name -> becomes version 2 of the same model
+version: 2
+type: mlflow_model
+# Named output path: azureml://jobs/<job name>/outputs/<output name>
+path: azureml://jobs/818e5702-9813-4895-ba94-69450d0f9063/outputs/model_output
+description: Ridge regression from the prep-train pipeline
+tags:
+  alpha: "0.1"
+  test_rmse: "53.45"
+  source: pipeline

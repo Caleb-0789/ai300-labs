@@ -1,0 +1,11 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: diabetes-ridge                  # Model name in the registry
+version: 1
+type: mlflow_model                    # It's an MLflow model folder
+# Path to the model autolog saved in your best sweep trial (run ID from Lab 5):
+path: azureml://jobs/frosty_feijoa_c1yd2v2fr3_2/outputs/artifacts/paths/model/
+description: Ridge regression, best trial from the alpha sweep
+tags:                                 # Labels to search and filter by
+  alpha: "0.1"
+  test_rmse: "53.45"
+  source: sweep
