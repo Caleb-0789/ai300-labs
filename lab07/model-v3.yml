@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/model.schema.json
+name: diabetes-ridge
+version: 3
+type: mlflow_model
+path: azureml://jobs/812a541b-f391-44f0-8c5b-ad8247734f05/outputs/model_output
+description: Ridge regression, env v3 pinned for RAI compatibility
+tags:
+  alpha: "0.1"
+  source: pipeline
+  sklearn: "1.5.1"
