@@ -2,7 +2,7 @@ $schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.jso
 type: command
 name: diabetes_prep                 # Component name (underscores, no dashes)
 display_name: Prep - split data
-version: 1
+version: 2
 
 # --- The component's "plugs": what goes in and what comes out ---
 inputs:
@@ -19,7 +19,7 @@ outputs:
 
 # --- How to run it ---
 code: .                             # Upload this folder (prep/)
-environment: azureml:ai300-sklearn-env:2
+environment: azureml:ai300-sklearn-env:3
 command: >-
   python prep.py
   --data ${{inputs.data}}

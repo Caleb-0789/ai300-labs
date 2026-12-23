@@ -2,7 +2,7 @@ $schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.jso
 type: command
 name: diabetes_train
 display_name: Train - Ridge regression
-version: 1
+version: 2
 
 inputs:
   train_data:
@@ -17,7 +17,7 @@ outputs:
     type: mlflow_model            # Tells Azure this output IS an MLflow model
 
 code: .
-environment: azureml:ai300-sklearn-env:2
+environment: azureml:ai300-sklearn-env:3
 command: >-
   python train.py
   --train_data ${{inputs.train_data}}

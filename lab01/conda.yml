@@ -1,11 +1,12 @@
 name: sklearn-env
 channels:
- - conda-forge
+  - conda-forge
 dependencies:
- - python=3.10
- - pip
- - pip:
-    - scikit-learn
-    - pandas
-    - mlflow<3                 # az ml does not support v3 as of 20 Dec 26
-    - azureml-mlflow
+  - python=3.10              # Match the RAI environment's Python
+  - pip
+  - pip:
+      - scikit-learn==1.5.1  # == means EXACTLY this version
+      - numpy==1.23.5
+      - pandas==1.5.3
+      - mlflow<3             # Still needed for Azure ML tracking
+      - azureml-mlflow
