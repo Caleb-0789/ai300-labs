@@ -1,0 +1,22 @@
+$schema: https://azuremlschemas.azureedge.net/latest/modelBatchDeployment.schema.json
+name: ridge-batch
+endpoint_name: diabetes-batch-cc1228
+type: model
+model: azureml:diabetes-ridge:3
+code_configuration:
+  code: ./score
+  scoring_script: batch_score.py
+environment: azureml:ai300-sklearn-env:3     # Training env v3: same pins, so the model loads
+compute: azureml:cpu-cluster                 # Borrowed only while a job runs
+resources:
+  instance_count: 1                          # Machines to use per job
+settings:
+  mini_batch_size: 2                         # Files handed to run() at a time (4 files -> 2 mini-batches)
+  max_concurrency_per_instance: 1            # Mini-batches processed at once per machine
+  output_action: append_row                  # Combine every mini-batch's rows into one file...
+  output_file_name: predictions.csv          # ...with this name
+  error_threshold: -1                        # -1 = keep going even if some files fail
+  retry_settings:
+    max_retries: 2                           # Retry a failed mini-batch twice
+    timeout: 300                             # Seconds allowed per mini-batch
+  logging_level: info

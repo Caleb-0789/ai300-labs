@@ -1,0 +1,3 @@
+$schema: https://azuremlschemas.azureedge.net/latest/batchEndpoint.schema.json
+name: diabetes-batch-cc1228            # Unique in the region, like the online one
+description: Batch scoring for diabetes progression
