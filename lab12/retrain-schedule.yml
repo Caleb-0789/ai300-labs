@@ -1,0 +1,16 @@
+$schema: https://azuremlschemas.azureedge.net/latest/schedule.schema.json
+name: weekly-retrain
+display_name: Weekly retraining pipeline
+description: Retrains the diabetes model every Monday morning
+
+trigger:
+  type: recurrence                  # Runs on a repeating timetable (the other type is cron)
+  frequency: week
+  interval: 1                       # Every 1 week
+  schedule:
+    week_days: [monday]
+    hours: [6]
+    minutes: [0]
+  time_zone: "Eastern Standard Time"
+
+create_job: ../lab06/pipeline.yml   # The job to run each time: your Lab 6 prep -> train pipeline
