@@ -1,0 +1,4 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
+name: diabetes-ep-cc1228        # Must be unique in West US 3; change it if taken
+auth_mode: key                  # Callers must send a secret key with each request
+description: Real-time diabetes progression predictions

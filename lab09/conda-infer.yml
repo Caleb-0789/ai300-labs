@@ -1,0 +1,12 @@
+name: infer-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - scikit-learn==1.5.1                # Same pins as training env v3, so the model loads
+      - numpy==1.23.5
+      - pandas==1.5.3
+      - mlflow<3
+      - azureml-inference-server-http      # The web server that answers requests and runs your script

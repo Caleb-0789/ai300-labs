@@ -1,0 +1,10 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: green                            # The NEW version
+endpoint_name: diabetes-ep-cc1228      # SAME endpoint as blue (same front door)
+model: azureml:diabetes-ridge:3
+code_configuration:
+  code: ./score-green                  # Green's labeled scoring script
+  scoring_script: score.py
+environment: azureml:ai300-infer-env:1 # Same environment (image already built, so faster)
+instance_type: Standard_DS1_v2
+instance_count: 1
