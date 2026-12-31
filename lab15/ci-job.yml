@@ -1,0 +1,13 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+code: ../lab02/src                          # Reuse Lab 2's train.py (the start_run version)
+command: >-
+  python train.py --data ${{inputs.diabetes}} --alpha ${{inputs.alpha}}
+inputs:
+  diabetes:
+    type: uri_file
+    path: azureml:diabetes-data:1
+  alpha: 0.1                                # Your sweep's winner
+environment: azureml:ai300-sklearn-env:3    # Pinned, working environment
+compute: azureml:cpu-cluster                # Scales up for the job, back to 0 after
+experiment_name: diabetes-ci                # Separate experiment so CI runs are easy to find
+display_name: ci-ridge-train

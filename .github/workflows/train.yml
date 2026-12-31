@@ -1,0 +1,41 @@
+name: Train model on Azure ML               # Shown in GitHub's Actions tab
+
+# ---- WHEN to run ------------------------------------------------------------
+on:
+  push:
+    branches: [main]                        # Only pushes to main (matches the OIDC trust rule)
+    paths:                                  # ...and only if these files changed
+      - "lab02/src/**"                      #   the training code
+      - "lab15/**"                          #   the job file
+      - ".github/workflows/train.yml"       #   this workflow itself
+  workflow_dispatch:                        # Also adds a "Run workflow" button in GitHub
+
+# ---- WHAT the workflow may do -------------------------------------------------
+permissions:
+  id-token: write                           # REQUIRED for OIDC: lets GitHub create the sign-in token
+  contents: read                            # Read the repo's code, nothing more
+
+# ---- The work ---------------------------------------------------------------
+jobs:
+  train:
+    runs-on: ubuntu-latest                  # GitHub lends a fresh Linux machine for this run
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4           # Copies your repo onto the runner
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2                # Microsoft's prebuilt sign-in action
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}             # The robot identity
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}             # Ohio University's tenant
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} # Azure for Students
+
+      - name: Install the Azure ML CLI extension
+        run: az extension add -n ml -y      # Same as you did on Day 1, but on the runner
+
+      - name: Submit the training job and wait for it
+        run: >-
+          az ml job create -f lab15/ci-job.yml
+          --resource-group rg-ai300-wus3
+          --workspace-name ai300-lab
+          --stream
