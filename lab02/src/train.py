@@ -43,3 +43,4 @@ with mlflow.start_run():
 
     print(f"alpha={args.alpha}  rmse={rmse:.2f}  r2={r2:.3f}")
 # The run closes automatically when this indented block ends.
+print("Trained automatically by GitHub Actions")
